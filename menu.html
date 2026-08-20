@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم Lezzetli</title>
+<style>
+    * { box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
+  body { background: #f8f8f8; margin: 0; padding: 15px; color: #333; }
+.container { max-width: 850px; margin: auto; background: white; border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #b91c1c; }
+  h2 { background: #b91c1c; color: white; padding: 10px; border-radius: 8px; margin-top: 25px; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px dashed #ddd; }
+.item-info { flex-grow: 1; }
+.item-name { font-weight: bold; font-size: 16px; }
+.item-name-en { font-size: 12px; color: #666; }
+.item-price { color: #b91c1c; font-weight: bold; margin: 0 10px; min-width: 80px; text-align: center; }
+.qty-controls { display: flex; align-items: center; gap: 10px; }
+  button { background: #b91c1c; color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+  button:hover { background: #991b1b; }
+.qty { min-width: 25px; text-align: center; font-weight: bold; font-size: 16px; }
+.total-box { background: #222; color: white; text-align: center; font-size: 22px; margin: 20px 0; padding: 15px; border-radius: 10px; font-weight: bold; }
+.order-form { background: #f2f2f2; padding: 15px; border-radius: 10px; margin-top: 20px; }
+.order-form input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+.order-form button { width: 100%; padding: 12px; background: #25D366; font-size: 18px; border-radius: 8px; }
+.footer { background: #333; color: white; text-align: center; padding: 15px; border-radius: 10px; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🍽️ مطعم Lezzetli</h1>
+
+  <h2>المقبلات | Appetizers</h2>
+  <div class="item"><div class="item-info"><div class="item-name">حمص</div><div class="item-name-en">Hommus</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('hommus', -1)">-</button><span id="hommus" class="qty">0</span><button onclick="changeQty('hommus', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">متبل</div><div class="item-name-en">Motabbal</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('motabbal', -1)">-</button><span id="motabbal" class="qty">0</span><button onclick="changeQty('motabbal', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">فتوش</div><div class="item-name-en">Fattoush</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('fattoush', -1)">-</button><span id="fattoush" class="qty">0</span><button onclick="changeQty('fattoush', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">تبولة</div><div class="item-name-en">Taboulah</div></div><div class="item-price">15 درهم</div><div class="qty-controls"><button onclick="changeQty('taboulah', -1)">-</button><span id="taboulah" class="qty">0</span><button onclick="changeQty('taboulah', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">سلطة موسمية</div><div class="item-name-en">Season Salad</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('season', -1)">-</button><span id="season" class="qty">0</span><button onclick="changeQty('season', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">خيار باللبن</div><div class="item-name-en">Yogurt w Cucumber</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('yogurt', -1)">-</button><span id="yogurt" class="qty">0</span><button onclick="changeQty('yogurt', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">سلطة لزتي</div><div class="item-name-en">Lezzetli Salad</div></div><div class="item-price">15 درهم</div><div class="qty-controls"><button onclick="changeQty('lezzetli_salad', -1)">-</button><span id="lezzetli_salad" class="qty">0</span><button onclick="changeQty('lezzetli_salad', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">سلطة تركية</div><div class="item-name-en">Turkish Salad</div></div><div class="item-price">15 درهم</div><div class="qty-controls"><button onclick="changeQty('turkish', -1)">-</button><span id="turkish" class="qty">0</span><button onclick="changeQty('turkish', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">كبة مقلية</div><div class="item-name-en">Fried Kubbah</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('kubbah', -1)">-</button><span id="kubbah" class="qty">0</span><button onclick="changeQty('kubbah', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">بطاط مقلي</div><div class="item-name-en">French Fries</div></div><div class="item-price">10 درهم</div><div class="qty-controls"><button onclick="changeQty('fries', -1)">-</button><span id="fries" class="qty">0</span><button onclick="changeQty('fries', 1)">+</button></div></div>
+
+  <h2>السندويشات | Sandwiches</h2>
+  <div class="item"><div class="item-info"><div class="item-name">كباب لحم</div><div class="item-name-en">Kabap Meat</div></div><div class="item-price">7 / 12 درهم</div><div class="qty-controls"><button onclick="changeQty('kebab', -1)">-</button><span id="kebab" class="qty">0</span><button onclick="changeQty('kebab', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">كباب دجاج</div><div class="item-name-en">Chicken Kabab</div></div><div class="item-price">7 / 12 درهم</div><div class="qty-controls"><button onclick="changeQty('chicken_kebab', -1)">-</button><span id="chicken_kebab" class="qty">0</span><button onclick="changeQty('chicken_kebab', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">نق</div><div class="item-name-en">Tikka</div></div><div class="item-price">8 / 14 درهم</div><div class="qty-controls"><button onclick="changeQty('tikka', -1)">-</button><span id="tikka" class="qty">0</span><button onclick="changeQty('tikka', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">شيش طاووق</div><div class="item-name-en">Shees Tawook</div></div><div class="item-price">7 / 12 درهم</div><div class="qty-controls"><button onclick="changeQty('shish', -1)">-</button><span id="shish" class="qty">0</span><button onclick="changeQty('shish', 1)">+</button></div></div>
+
+  <h2>رولات دونر خاصة | Special Doner Rolls</h2>
+  <div class="item"><div class="item-info"><div class="item-name">استنبول</div><div class="item-name-en">Istanbul</div></div><div class="item-price">20 درهم</div><div class="qty-controls"><button onclick="changeQty('istanbul', -1)">-</button><span id="istanbul" class="qty">0</span><button onclick="changeQty('istanbul', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">مرسين</div><div class="item-name-en">Mersin</div></div><div class="item-price">20 درهم</div><div class="qty-controls"><button onclick="changeQty('mersin', -1)">-</button><span id="mersin" class="qty">0</span><button onclick="changeQty('mersin', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">انطاكيا</div><div class="item-name-en">Antakya</div></div><div class="item-price">20 درهم</div><div class="qty-controls"><button onclick="changeQty('antakya', -1)">-</button><span id="antakya" class="qty">0</span><button onclick="changeQty('antakya', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">ادنا حار جدا</div><div class="item-name-en">Adana (very spicy)</div></div><div class="item-price">20 درهم</div><div class="qty-controls"><button onclick="changeQty('adana', -1)">-</button><span id="adana" class="qty">0</span><button onclick="changeQty('adana', 1)">+</button></div></div>
+
+  <h2>البرجر | Burgers</h2>
+  <div class="item"><div class="item-info"><div class="item-name">لزتي برجر لحم</div><div class="item-name-en">Lezzetli Burger Meat</div></div><div class="item-price">18 درهم</div><div class="qty-controls"><button onclick="changeQty('burger_meat', -1)">-</button><span id="burger_meat" class="qty">0</span><button onclick="changeQty('burger_meat', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">لزتي برجر دجاج</div><div class="item-name-en">Lezzetli Chicken Burger</div></div><div class="item-price">17 درهم</div><div class="qty-controls"><button onclick="changeQty('burger_chicken', -1)">-</button><span id="burger_chicken" class="qty">0</span><button onclick="changeQty('burger_chicken', 1)">+</button></div></div>
+  <div class="item"><div class="item-info"><div class="item-name">وجبة + كومبو</div><div class="item-name-en">+ Combo</div></div><div class="item-price">5 درهم</div><div class="qty-controls"><button onclick="changeQty('combo', -1)">-</button><span id="combo" class="qty">0</span><button onclick="changeQty('combo', 1)">+</button></div></div>
+
+  <h2>المشروبات | Soft Drinks</h2>
+  <div class="item"><div class="item-info"><div class="item-name">مشروبات غازية</div><div class="item-name-en">Soft Drinks</div></div><div class="item-price">3 درهم</div><div class="qty-controls"><button onclick="changeQty('drinks', -1)">-</button><span id="drinks" class="qty">0</span><button onclick="changeQty('drinks', 1)">+</button></div></div>
+
+  <div class="total-box">المجموع الكلي: <span id="total">0</span> درهم</div>
+
+  <div class="order-form">
+    <h3>📍 بيانات التوصيل</h3>
+    <input type="text" id="name" placeholder="الاسم">
+    <input type="text" id="phone" placeholder="رقم الهاتف">
+    <input type="text" id="area" placeholder="المنطقة">
+    <input type="text" id="street" placeholder="الشارع">
+    <input type="text" id="villa" placeholder="رقم الفيلا / الشقة">
+    <p><b>طريقة الدفع:</b> الدفع عند الاستلام 🚚</p>
+    <button onclick="sendOrder()">ارسال الطلب على الواتساب</button>
+  </div>
+
+  <div class="footer">
+    📞 للاستفسار: 050-123-4567 <br>
+    🚚 الدفع عند الاستلام
+  </div>
+</div>
+
+<script>
+  let prices = { hommus:10, motabbal:10, fattoush:10, taboulah:15, season:10, yogurt:10, lezzetli_salad:15, turkish:15, kubbah:10, fries:10, kebab:12, chicken_kebab:12, tikka:14, shish:12, istanbul:20, mersin:20, antakya:20, adana:20, burger_meat:18, burger_chicken:17, combo:5, drinks:3 };
+  let names = { hommus:"حمص", motabbal:"متبل", fattoush:"فتوش", taboulah:"تبولة", season:"سلطة موسمية", yogurt:"خيار باللبن", lezzetli_salad:"سلطة لزتي", turkish:"سلطة تركية", kubbah:"كبة مقلية", fries:"بطاط مقلي", kebab:"كباب لحم", chicken_kebab:"كباب دجاج", tikka:"نق", shish:"شيش طاووق", istanbul:"استنبول", mersin:"مرسين", antakya:"انطاكيا", adana:"ادنا", burger_meat:"برجر لحم", burger_chicken:"برجر دجاج", combo:"كومبو", drinks:"مشروبات" };
+  let qty = {};
+  for(let i in prices) qty[i] = 0;
+
+  function changeQty(item, num) {
+    qty[item] += num;
+    if(qty[item] < 0) qty[item] = 0;
+    document.getElementById(item).innerText = qty[item];
+    updateTotal();
+  }
+
+  function updateTotal() {
+    let total = 0;
+    for(let i in qty) { total += qty[i] * prices[i]; }
+    document.getElementById("total").innerText = total;
+  }
+
+  function sendOrder() {
+    let order = "طلب جديد من موقع Lezzetli\n\n";
+    for(let i in qty) {
+      if(qty[i] > 0) { order += names[i] + " x " + qty[i] + "\n"; }
+    }
+    order += "\nالمجموع: " + document.getElementById("total").innerText + " درهم\n";
+    order += "الاسم: " + document.getElementById("name").value + "\n";
+    order += "الهاتف: " + document.getElementById("phone").value + "\n";
+    order += "المنطقة: " + document.getElementById("area").value + "\n";
+    order += "الشارع: " + document.getElementById("street").value + "\n";
+    order += "الفيلا: " + document.getElementById("villa").value + "\n";
+    order += "الدفع: عند الاستلام";
+
+    let whatsappUrl = "https://wa.me/971501234567?text=" + encodeURIComponent(order);
+    window.open(whatsappUrl, "_blank");
+  }
+</script>
+
+</body>
+</html>
